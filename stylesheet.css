@@ -1,8 +1,10 @@
 h1 {
  padding:2px; 
- background-color: rgb(219, 166, 177);
+ background-color: #ff6b6b;
+ text-align: center;
 }
 
+p {text-align: center;}
 /* 親要素を横並びにする */
 .date_container {
     display: flex;
@@ -32,10 +34,21 @@ h1 {
 
 /* 見出しの調整 */
 h3 {
-    margin-top: 0;
+    margin-top: 25px;
     font-size: 1.1em;
     border-bottom: 1px solid #eee;
     padding-bottom: 5px;
+}
+
+/* h3タグの上の余白を広げる */
+.card h3 {
+    margin-top: 25px; /* ここの数字を大きくすると隙間が広がります */
+    margin-bottom: 10px; /* 下のラベルとの距離も少し調整 */
+}
+
+/* 最初のh3（◎出発日時）だけは上に隙間がいらないのでリセットする */
+.card h3:first-of-type {
+    margin-top: 10px;
 }
 
 /* 日時・場所の横並び設定 */
