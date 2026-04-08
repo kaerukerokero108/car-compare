@@ -11,7 +11,7 @@ p {text-align: center;}
     align-items: center; /* 垂直方向の真ん中に揃える */
     justify-content: space-between; /* 要素を均等に配置 */
     gap: 10px;
-    max-width: 800px;
+    max-width: 900px;
     margin: 0 auto;
 }
 
@@ -123,4 +123,36 @@ h3 {
 /* クリックした瞬間の動き */
 .submit-button:active {
     transform: translateY(-1px);
+}
+
+/* 結果表示エリアのスタイル */
+.result-card {
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 20px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+.result-card table th, .result-card table td {
+    padding: 12px;
+    border: 1px solid #ddd;
+}
+
+/* 保険オプションを中央に寄せる */
+.insurance-option {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px; /* チェックボックスと文字の隙間 */
+    margin-top: 20px;
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #333;
+}
+
+/* チェックボックス自体を少し大きくする */
+.insurance-option input[type="checkbox"] {
+    transform: scale(1.5);
+    cursor: pointer;
 }

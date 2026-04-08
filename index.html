@@ -2,62 +2,86 @@
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
-    <title>料金比較アプリ</title>
+    <title>レンタカー・カーシェア料金比較</title>
     <link rel="stylesheet" href="stylesheet.css">
-    </head>
+</head>
 <body>
     <h1>カーシェア・レンタカー料金比較🚗</h1>
     <p>条件を入力して、一番お得なプランを見つけましょう！</p>
     
-    <form action="/compare" method="POST">
+    <form id="calc_form">
+        <div class="date_container">
+            <div class="input-group card">
+                <h2>出発</h2>
+                <h3>◎出発日時</h3>
+                <input type="datetime-local" id="start_at" required>
+                <h3>◎出発場所</h3>
+                <input type="text" id="origin" list="station_list" placeholder="駅名を入力..." required>
+            </div>
 
-    <div class="date_container">
-    <div class="input-group card">
-        <h2>出発</h2>
-        <h3>◎出発日時</h3>
-        <label for="start_at">日時を選択してください</label>
-        <input type="datetime-local" id="start_at" name="start_at">
-        <h3>◎出発場所</h3>
-        <label for="origin">出発地を入れてください</label>
-        <input type="text" id="origin" name="origin" placeholder="例：東京駅">
-    </div>
+            <div class="arrow">⇒</div>
 
-    <div class="arrow">➡️</div>
+            <div class="input-group card">
+                <h2>目的地</h2>
+                <h3>◎目的地</h3>
+                <label>市区町村名を入力してください</label>
+                <input type="text" id="waypoint" list="dest_list" placeholder="例：新宿区役所" required>
+            </div>
 
-    <div class="input-group card">
-        <h2>返却</h2>
-        <h3>◎返却日時</h3>
-        <label for="end_at">日時を選択してください</label>
-        <input type="datetime-local" id="end_at" name="end_at">
-        <h3>◎到着場所</h3> 
-        <label for="destination">到着地を入れてください</label>
-        <input type="text" id="destination" name="destination" placeholder="例：成田空港">
-    </div>
-</div>
+            <div class="arrow">⇒</div>
 
- 
+            <div class="input-group card">
+                <h2>返却</h2>
+                <h3>◎返却日時</h3>
+                <input type="datetime-local" id="end_at" required>
+                
+                <div style="margin: 15px 0;">
+                    <input type="checkbox" id="different_return">
+                    <label for="different_return" style="display:inline; font-weight:normal;">出発地と別の場所に返却</label>
+                </div>
 
-<div class="distance_section">
-    <div class="distance_card">
-        <h3>◎予定走行距離</h3>
-        <label for="distance">往復の距離を入力 (km)</label>
-        <input type="number" id="distance" name="distance" step="0.1" placeholder="例: 50.5" required>
-        <p><small>※Googleマップ等で調べた往復距離を入力してください</small></p>
-    </div>
-</div>
+                <div id="return_place_container" style="display: none;">
+                    <h3>◎返却場所</h3>
+                    <input type="text" id="return_place" list="station_list" placeholder="返却駅を入力...">
+                </div>
+            </div>
+        </div>
 
-<div class="insurance-option">
-    <input type="checkbox" id="insurance" name="insurance" value="true">
-    <label for="insurance">フルカバー保険に加入する（安心プラン）</label>
-</div>
+        <div class="distance_section">
+            <div class="distance_card">
+                <h3>◎概算走行距離</h3>
+                <input type="text" id="distance_display" placeholder="計算ボタンを押すと算出されます" readonly 
+                       style="background-color: #e9ecef; border: 1px solid #ced4da; color: #495057;">
+                <p><small>※出発〜目的地〜返却の直線距離×1.3で算出します</small></p>
+            </div>
+        </div>
 
-<div class="button-container">
-    <button type="submit" class="submit-button">
-        最安値を計算する
-    </button>
-</div>
+        <div class="distance_section" style="margin-top: 15px;">
+            <div class="distance_card" style="border-color: #f39c12; background-color: #fdf5e6;">
+                <h3 style="color: #f39c12;">◎現在のガソリン単価</h3>
+                <label for="gas_price">レギュラー単価 (円/L)</label><br>
+                <input type="number" id="gas_price" value="170" required style="width: 120px; padding: 8px; text-align: center;">
+            </div>
+        </div>
+
+        <div class="insurance-option">
+            <input type="checkbox" id="insurance" value="true">
+            <label for="insurance">フルカバー保険に加入する（安心プラン）</label>
+        </div>
+
+        <div class="button-container">
+            <button type="submit" class="submit-button">最安値を計算する</button>
+        </div>
+    </form> 
     
-      
+    <div id="result_area"></div>
 
-    </form> </body>
+    <datalist id="station_list"></datalist>
+    <datalist id="dest_list"></datalist>
+
+    <script src="stations.js"></script>
+    <script src="rates.js"></script>
+    <script src="municipalities.js"></script>
+    <script src="main.js"></script>
+</body>
 </html>
